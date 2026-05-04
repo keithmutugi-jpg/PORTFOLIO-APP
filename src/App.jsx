@@ -5,17 +5,17 @@ const starterProjects = [
   {
     id: 1,
     title: 'Project 1',
-    description: 'Description of the project',
+    description: 'A basic website layout made with React components.',
   },
   {
     id: 2,
     title: 'Project 2',
-    description: 'Description of the project',
+    description: 'A small dashboard idea for showing useful information.',
   },
   {
     id: 3,
     title: 'Project 3',
-    description: 'Description of the project',
+    description: 'A simple portfolio section for displaying creative work.',
   },
 ]
 
