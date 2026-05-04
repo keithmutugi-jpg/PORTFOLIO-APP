@@ -126,6 +126,7 @@ function ProjectForm({ onAddProject }) {
     description: '',
   })
   const [error, setError] = useState('')
+  const isFormReady = formData.title.trim() && formData.description.trim()
 
   function handleChange(event) {
     const { name, value } = event.target
@@ -181,7 +182,9 @@ function ProjectForm({ onAddProject }) {
         />
       </div>
 
-      <button type="submit">Add</button>
+      <button type="submit" disabled={!isFormReady}>
+        Add
+      </button>
       {error && <p className="form-error">{error}</p>}
     </form>
   )

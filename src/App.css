@@ -96,6 +96,13 @@ button:hover {
   background: #222222;
 }
 
+button:disabled {
+  border-color: #777777;
+  color: #eeeeee;
+  background: #777777;
+  cursor: not-allowed;
+}
+
 button:focus-visible {
   outline: 3px solid rgba(0, 0, 0, 0.2);
   outline-offset: 2px;
