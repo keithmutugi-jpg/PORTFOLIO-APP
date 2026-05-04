@@ -101,6 +101,12 @@ button:focus-visible {
   outline-offset: 2px;
 }
 
+.form-error {
+  margin: -8px 0 0;
+  color: var(--heading-red);
+  font-weight: 700;
+}
+
 .project-section {
   overflow: hidden;
 }

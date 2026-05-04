@@ -125,6 +125,7 @@ function ProjectForm({ onAddProject }) {
     title: '',
     description: '',
   })
+  const [error, setError] = useState('')
 
   function handleChange(event) {
     const { name, value } = event.target
@@ -132,10 +133,16 @@ function ProjectForm({ onAddProject }) {
       ...currentData,
       [name]: value,
     }))
+    setError('')
   }
 
   function handleSubmit(event) {
     event.preventDefault()
+
+    if (!formData.title.trim() || !formData.description.trim()) {
+      setError('Please fill in the title and description.')
+      return
+    }
 
     onAddProject({
       title: formData.title.trim(),
@@ -175,6 +182,7 @@ function ProjectForm({ onAddProject }) {
       </div>
 
       <button type="submit">Add</button>
+      {error && <p className="form-error">{error}</p>}
     </form>
   )
 }
