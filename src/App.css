@@ -113,6 +113,12 @@ button:focus-visible {
   outline-offset: 2px;
 }
 
+.clear-search {
+  min-width: 92px;
+  padding: 10px 14px;
+  font-size: 1rem;
+}
+
 .form-error {
   margin: -8px 0 0;
   color: var(--heading-red);

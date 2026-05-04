@@ -65,6 +65,7 @@ function App() {
           value={searchTerm}
           resultCount={filteredProjects.length}
           onChange={setSearchTerm}
+          onClear={() => setSearchTerm('')}
         />
 
         <ProjectGrid projects={filteredProjects} />
@@ -73,7 +74,7 @@ function App() {
   )
 }
 
-function SearchBar({ value, resultCount, onChange }) {
+function SearchBar({ value, resultCount, onChange, onClear }) {
   return (
     <div className="search-row">
       <label htmlFor="project-search">Search projects</label>
@@ -84,6 +85,11 @@ function SearchBar({ value, resultCount, onChange }) {
         placeholder="Search Projects"
         onChange={(event) => onChange(event.target.value)}
       />
+      {value && (
+        <button className="clear-search" type="button" onClick={onClear}>
+          Clear
+        </button>
+      )}
       <p>{resultCount} result{resultCount === 1 ? '' : 's'}</p>
     </div>
   )
