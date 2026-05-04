@@ -1,5 +1,7 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import './App.css'
+
+const storageKey = 'portfolio-projects'
 
 const starterProjects = [
   {
@@ -20,8 +22,16 @@ const starterProjects = [
 ]
 
 function App() {
-  const [projects, setProjects] = useState(starterProjects)
+  const [projects, setProjects] = useState(() => {
+    const savedProjects = localStorage.getItem(storageKey)
+
+    return savedProjects ? JSON.parse(savedProjects) : starterProjects
+  })
   const [searchTerm, setSearchTerm] = useState('')
+
+  useEffect(() => {
+    localStorage.setItem(storageKey, JSON.stringify(projects))
+  }, [projects])
 
   const filteredProjects = useMemo(() => {
     const query = searchTerm.trim().toLowerCase()
