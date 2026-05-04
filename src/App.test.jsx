@@ -15,6 +15,20 @@ describe('Portfolio platform', () => {
     expect(screen.getByText('1 result')).toBeInTheDocument()
   })
 
+  it('clears the search input', () => {
+    render(<App />)
+
+    const searchInput = screen.getByLabelText(/search projects/i)
+    fireEvent.change(searchInput, {
+      target: { value: 'project 2' },
+    })
+    fireEvent.click(screen.getByRole('button', { name: /clear/i }))
+
+    expect(searchInput).toHaveValue('')
+    expect(screen.getByText('Project 1')).toBeInTheDocument()
+    expect(screen.getByText('Project 2')).toBeInTheDocument()
+  })
+
   it('adds a new project from the form', () => {
     render(<App />)
 
