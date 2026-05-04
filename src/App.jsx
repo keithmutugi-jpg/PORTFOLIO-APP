@@ -21,12 +21,22 @@ const starterProjects = [
   },
 ]
 
-function App() {
-  const [projects, setProjects] = useState(() => {
-    const savedProjects = localStorage.getItem(storageKey)
+function getSavedProjects() {
+  const savedProjects = localStorage.getItem(storageKey)
 
-    return savedProjects ? JSON.parse(savedProjects) : starterProjects
-  })
+  if (!savedProjects) {
+    return starterProjects
+  }
+
+  try {
+    return JSON.parse(savedProjects)
+  } catch {
+    return starterProjects
+  }
+}
+
+function App() {
+  const [projects, setProjects] = useState(getSavedProjects)
   const [searchTerm, setSearchTerm] = useState('')
 
   useEffect(() => {
