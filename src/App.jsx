@@ -180,6 +180,9 @@ function ProjectForm({ onAddProject }) {
           onChange={handleChange}
           required
         />
+        <span className="field-help">
+          {formData.description.length} characters
+        </span>
       </div>
 
       <button type="submit" disabled={!isFormReady}>

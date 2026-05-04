@@ -53,6 +53,11 @@
   font-weight: 700;
 }
 
+.field-help {
+  color: var(--text-soft);
+  font-size: 0.95rem;
+}
+
 input,
 textarea {
   width: 100%;
