@@ -1,21 +1,21 @@
-# Portfolio Platform SPA
+# Personal Project Showcase App
 
-A responsive React single page application for a creative agency portfolio. The
-app shows existing projects, filters them dynamically through search, and lets a
-user add new projects with a form.
+A simple React single page application for displaying personal projects. The app
+shows a starting list of projects, filters them with search, and lets a user add
+new projects with a form.
 
 ## Features
 
-- Landing page with a strong portfolio-style hero section
-- Reusable project cards for showcasing case studies
-- Search input that filters projects by title, category, year, summary, or tags
-- Controlled form for adding new projects dynamically
-- Responsive layout for mobile, tablet, and desktop screens
+- Add project form with title and description fields
+- Search input that filters projects by title or description
+- Clear search button
+- Reusable project cards
+- Local storage so added projects stay after refresh
+- Responsive layout for mobile and desktop screens
 
 ## Component Hierarchy
 
 - `App`: owns project data, search state, and add-project behavior
-- `Hero`: displays the landing page introduction and project count
 - `SearchBar`: receives the search value and reports changes back to `App`
 - `ProjectGrid`: renders filtered project cards or an empty state
 - `ProjectCard`: displays one project using props
@@ -29,6 +29,7 @@ projects or the search term changes.
 
 `ProjectForm` uses controlled inputs for each field. On submit, it creates a
 project object, passes it to `App` through `onAddProject`, and resets the form.
+The project list is saved to local storage with `useEffect`.
 
 ## Run Locally
 
