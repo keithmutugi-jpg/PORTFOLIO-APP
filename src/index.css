@@ -1,0 +1,38 @@
+:root {
+  --page-bg: #ffffff;
+  --surface: #ffffff;
+  --text-strong: #111111;
+  --text-soft: #555555;
+  --heading-red: #b22222;
+  --button-dark: #111111;
+  --border: #111111;
+  --font-main:
+    Arial, Helvetica, ui-sans-serif, system-ui, -apple-system,
+    BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  color: var(--text-soft);
+  background: var(--page-bg);
+  font-family: var(--font-main);
+  font-size: 16px;
+  line-height: 1.5;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+}
+
+h1,
+h2,
+h3,
+p {
+  overflow-wrap: anywhere;
+}

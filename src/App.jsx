@@ -1,0 +1,182 @@
+import { useMemo, useState } from 'react'
+import './App.css'
+
+const starterProjects = [
+  {
+    id: 1,
+    title: 'Project 1',
+    description: 'Description of the project',
+  },
+  {
+    id: 2,
+    title: 'Project 2',
+    description: 'Description of the project',
+  },
+  {
+    id: 3,
+    title: 'Project 3',
+    description: 'Description of the project',
+  },
+]
+
+function App() {
+  const [projects, setProjects] = useState(starterProjects)
+  const [searchTerm, setSearchTerm] = useState('')
+
+  const filteredProjects = useMemo(() => {
+    const query = searchTerm.trim().toLowerCase()
+
+    if (!query) {
+      return projects
+    }
+
+    return projects.filter((project) => {
+      const searchableText = `${project.title} ${project.description}`.toLowerCase()
+
+      return searchableText.includes(query)
+    })
+  }, [projects, searchTerm])
+
+  function handleAddProject(newProject) {
+    setProjects((currentProjects) => [
+      {
+        ...newProject,
+        id: crypto.randomUUID(),
+      },
+      ...currentProjects,
+    ])
+    setSearchTerm('')
+  }
+
+  return (
+    <main className="app-shell">
+      <header className="page-header">
+        <h1>Personal Project Showcase App</h1>
+      </header>
+
+      <section className="workspace add-project" aria-labelledby="form-heading">
+        <h2 id="form-heading">Add Project</h2>
+        <ProjectForm onAddProject={handleAddProject} />
+      </section>
+
+      <section className="workspace project-section" aria-labelledby="portfolio-heading">
+        <h2 id="portfolio-heading">Projects</h2>
+        <SearchBar
+          value={searchTerm}
+          resultCount={filteredProjects.length}
+          onChange={setSearchTerm}
+        />
+
+        <ProjectGrid projects={filteredProjects} />
+      </section>
+    </main>
+  )
+}
+
+function SearchBar({ value, resultCount, onChange }) {
+  return (
+    <div className="search-row">
+      <label htmlFor="project-search">Search projects</label>
+      <input
+        id="project-search"
+        type="search"
+        value={value}
+        placeholder="Search Projects"
+        onChange={(event) => onChange(event.target.value)}
+      />
+      <p>{resultCount} result{resultCount === 1 ? '' : 's'}</p>
+    </div>
+  )
+}
+
+function ProjectGrid({ projects }) {
+  if (projects.length === 0) {
+    return (
+      <div className="empty-state">
+        <h3>No projects found</h3>
+        <p>Try another search term or add a matching project below.</p>
+      </div>
+    )
+  }
+
+  return (
+    <div className="project-grid">
+      {projects.map((project) => (
+        <ProjectCard key={project.id} project={project} />
+      ))}
+    </div>
+  )
+}
+
+function ProjectCard({ project }) {
+  return (
+    <article className="project-card">
+      <div className="project-image" aria-hidden="true"></div>
+      <div className="project-content">
+        <h3>{project.title}</h3>
+        <p>{project.description}</p>
+      </div>
+    </article>
+  )
+}
+
+function ProjectForm({ onAddProject }) {
+  const [formData, setFormData] = useState({
+    title: '',
+    description: '',
+  })
+
+  function handleChange(event) {
+    const { name, value } = event.target
+    setFormData((currentData) => ({
+      ...currentData,
+      [name]: value,
+    }))
+  }
+
+  function handleSubmit(event) {
+    event.preventDefault()
+
+    onAddProject({
+      title: formData.title.trim(),
+      description: formData.description.trim(),
+    })
+
+    setFormData({
+      title: '',
+      description: '',
+    })
+  }
+
+  return (
+    <form className="project-form" onSubmit={handleSubmit}>
+      <div className="field-group">
+        <label htmlFor="title">Title</label>
+        <input
+          id="title"
+          name="title"
+          type="text"
+          value={formData.title}
+          onChange={handleChange}
+          required
+        />
+      </div>
+
+      <div className="field-group">
+        <label htmlFor="description">Description</label>
+        <textarea
+          id="description"
+          name="description"
+          rows="4"
+          value={formData.description}
+          onChange={handleChange}
+          required
+        />
+      </div>
+
+      <button type="submit">Add</button>
+    </form>
+  )
+}
+
+export default App

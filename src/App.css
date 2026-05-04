@@ -1,0 +1,263 @@
+.app-shell {
+  min-height: 100vh;
+  padding-bottom: 48px;
+  background: var(--page-bg);
+}
+
+.page-header {
+  padding: 36px 16px 34px;
+  border-bottom: 2px solid var(--border);
+  text-align: center;
+}
+
+.page-header h1 {
+  margin: 0;
+  color: var(--heading-red);
+  font-size: 2.7rem;
+  line-height: 1.1;
+}
+
+.workspace {
+  width: min(920px, calc(100% - 40px));
+  margin: 34px auto 0;
+  border: 2px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+}
+
+.workspace h2 {
+  margin: 0 0 24px;
+  color: var(--heading-red);
+  font-size: 2.4rem;
+  line-height: 1.15;
+}
+
+.add-project {
+  padding: 34px;
+}
+
+.project-form {
+  display: grid;
+  gap: 26px;
+}
+
+.field-group {
+  display: grid;
+  gap: 10px;
+}
+
+.field-group label,
+.search-row label {
+  color: var(--heading-red);
+  font-size: 1.45rem;
+  font-weight: 700;
+}
+
+input,
+textarea {
+  width: 100%;
+  border: 2px solid var(--border);
+  border-radius: 8px;
+  padding: 12px 14px;
+  color: var(--text-strong);
+  background: #ffffff;
+  font: inherit;
+}
+
+input {
+  min-height: 54px;
+}
+
+textarea {
+  min-height: 130px;
+  resize: vertical;
+}
+
+input:focus,
+textarea:focus {
+  border-color: var(--heading-red);
+  outline: 2px solid rgba(178, 34, 34, 0.16);
+}
+
+button {
+  justify-self: start;
+  min-width: 190px;
+  border: 2px solid var(--button-dark);
+  border-radius: 8px;
+  padding: 12px 22px;
+  color: #ffffff;
+  background: var(--button-dark);
+  font: inherit;
+  font-size: 1.35rem;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #222222;
+}
+
+button:focus-visible {
+  outline: 3px solid rgba(0, 0, 0, 0.2);
+  outline-offset: 2px;
+}
+
+.project-section {
+  overflow: hidden;
+}
+
+.project-section h2 {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.search-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 12px;
+  align-items: center;
+  padding: 22px 26px;
+  border-bottom: 2px solid var(--border);
+}
+
+.search-row label,
+.search-row p {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.search-row input {
+  min-height: 54px;
+  font-size: 1.25rem;
+}
+
+.project-grid {
+  display: grid;
+  gap: 28px;
+  padding: 30px 34px 36px;
+}
+
+.project-card {
+  display: grid;
+  grid-template-columns: 116px minmax(0, 1fr);
+  gap: 24px;
+  align-items: center;
+  background: var(--surface);
+}
+
+.project-image {
+  position: relative;
+  width: 116px;
+  height: 116px;
+  border: 2px solid var(--border);
+  border-radius: 8px;
+  background: #ffffff;
+}
+
+.project-image::before,
+.project-image::after {
+  content: "";
+  position: absolute;
+  top: 55px;
+  left: 22px;
+  width: 72px;
+  height: 2px;
+  background: var(--border);
+}
+
+.project-image::before {
+  transform: rotate(45deg);
+}
+
+.project-image::after {
+  transform: rotate(-45deg);
+}
+
+.project-card h3,
+.empty-state h3 {
+  margin: 0;
+  color: var(--heading-red);
+  font-size: 2rem;
+  line-height: 1.15;
+}
+
+.project-card p {
+  margin: 10px 0 0;
+  color: var(--text-strong);
+  font-size: 1.2rem;
+}
+
+.empty-state {
+  padding: 34px;
+  text-align: center;
+}
+
+.empty-state p {
+  margin: 8px 0 0;
+  color: var(--text-soft);
+}
+
+@media (max-width: 700px) {
+  .page-header h1 {
+    font-size: 2rem;
+  }
+
+  .workspace {
+    width: min(100% - 24px, 920px);
+    margin-top: 24px;
+  }
+
+  .add-project,
+  .project-grid {
+    padding: 22px;
+  }
+
+  .workspace h2 {
+    font-size: 2rem;
+  }
+
+  .field-group label {
+    font-size: 1.2rem;
+  }
+
+  .search-row {
+    padding: 18px;
+  }
+
+  .project-card {
+    grid-template-columns: 86px minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  .project-image {
+    width: 86px;
+    height: 86px;
+  }
+
+  .project-image::before,
+  .project-image::after {
+    top: 41px;
+    left: 16px;
+    width: 54px;
+  }
+
+  .project-card h3 {
+    font-size: 1.5rem;
+  }
+
+  .project-card p {
+    font-size: 1rem;
+  }
+
+  button {
+    width: 100%;
+    min-width: 0;
+  }
+}
