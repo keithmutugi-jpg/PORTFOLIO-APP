@@ -1,8 +1,12 @@
 import { fireEvent, render, screen } from '@testing-library/react'
-import { describe, expect, it } from 'vitest'
+import { beforeEach, describe, expect, it } from 'vitest'
 import App from './App'
 
 describe('Portfolio platform', () => {
+  beforeEach(() => {
+    localStorage.clear()
+  })
+
   it('filters projects from the search input', () => {
     render(<App />)
 
@@ -45,6 +49,26 @@ describe('Portfolio platform', () => {
     expect(screen.getByText('Civic App')).toBeInTheDocument()
     expect(
       screen.getByText('A clean app for reporting community issues.'),
+    ).toBeInTheDocument()
+  })
+
+  it('loads saved projects from local storage', () => {
+    localStorage.setItem(
+      'portfolio-projects',
+      JSON.stringify([
+        {
+          id: 'saved-project',
+          title: 'Saved Project',
+          description: 'This project was saved in the browser.',
+        },
+      ]),
+    )
+
+    render(<App />)
+
+    expect(screen.getByText('Saved Project')).toBeInTheDocument()
+    expect(
+      screen.getByText('This project was saved in the browser.'),
     ).toBeInTheDocument()
   })
 })
